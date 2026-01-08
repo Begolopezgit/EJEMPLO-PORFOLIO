@@ -1,0 +1,25 @@
+@use "../abstracts/variables" as va;
+@use "../abstracts/mixins" as mx;
+footer {
+  background-color: va.$grey;
+  padding-bottom: 50px;
+
+  & .header__encabezado {
+    padding-left: 0;
+    padding-right: 0;
+    & a:hover {
+      filter: invert(9%) sepia(59%) saturate(454%) hue-rotate(89deg)
+        brightness(93%) contrast(89%);
+    }
+    @include mx.breakpoint(tablet) {
+      border-top: 1px solid va.$white;
+      width: 90%;
+    }
+    @include mx.breakpoint(desktop) {
+      width: 80%;
+    }
+    @include mx.breakpoint(desktopxl) {
+      width: 90%;
+    }
+  }
+}

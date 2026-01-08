@@ -1,0 +1,488 @@
+@use "../abstracts/variables" as va;
+@use "../abstracts/mixins" as mx;
+.main__content {
+  overflow-x: hidden;
+
+  &-hero {
+    text-align: center;
+    border-bottom: 2px solid va.$white;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding-bottom: 50px;
+    margin-bottom: 25px;
+    &-imagenes {
+      display: flex;
+      margin-left: -15%;
+      padding-top: 20px;
+      position: relative;
+      //1 es la espiral
+      & img:nth-of-type(1) {
+        position: relative;
+        margin-left: -50%;
+        background-color: transparent;
+        margin-top: -140px;
+        z-index: 1;
+        @include mx.breakpoint(tablet) {
+          position: absolute;
+          width: 530px;
+          margin-left: -35%;
+          margin-top: -20px;
+          z-index: 2;
+        }
+      }
+      //2 es la foto de adam
+      & img:nth-of-type(2) {
+        position: relative;
+        max-width: 194px;
+        background-color: transparent;
+        margin-left: -80px;
+        margin-right: 50px;
+        z-index: 2;
+        @include mx.breakpoint(tablet) {
+          margin-left: 58%;
+          margin-top: 20px;
+          max-width: 369px;
+        }
+        @include mx.breakpoint(tablethorizontal) {
+          margin-left: 60%;
+        }
+      }
+      & .circulo1 {
+        position: relative;
+        margin-right: -18%;
+        z-index: 3;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 1px solid va.$white;
+        background-color: transparent;
+        margin-top: 120px;
+        @include mx.breakpoint(tablet) {
+          position: absolute;
+          width: 120px;
+          height: 120px;
+          margin-top: -18%;
+          margin-left: 94%;
+        }
+        @include mx.breakpoint(tablethorizontal) {
+          margin-left: 89%;
+          margin-top: -13%;
+        }
+        @include mx.breakpoint(desktop) {
+          margin-left: 52%;
+          margin-top: -22%;
+        }
+      }
+      @include mx.breakpoint(pretablet) {
+        margin-left: 20%;
+      }
+      @include mx.breakpoint(tablet) {
+        display: block;
+        margin-left: 0;
+      }
+    }
+    &-text {
+      width: 93%;
+      margin: 0 auto;
+      padding-top: 20px;
+      margin-bottom: 40px;
+      & h1 {
+        font-size: 40px;
+        font-weight: 700;
+        padding-bottom: 25px;
+        position: relative;
+        & .subrayado {
+          text-decoration: underline;
+          text-decoration-color: va.$green;
+          text-underline-offset: 15px;
+          @include mx.breakpoint(desktop) {
+            text-underline-offset: 17px;
+          }
+        }
+        @include mx.breakpoint(tablet) {
+          width: 89%;
+          position: relative;
+          font-size: 72px;
+          line-height: 84px;
+          background-color: transparent;
+          padding-left: 32px;
+          margin-top: -130px;
+          z-index: 10;
+          letter-spacing: -2px;
+        }
+        @include mx.breakpoint(desktop) {
+          font-size: 85px;
+        }
+      }
+      & p {
+        padding-top: 20px;
+        padding-bottom: 30px;
+        position: relative;
+        @include mx.breakpoint(tablet) {
+          width: 82%;
+          background-color: transparent;
+          font-size: 18px;
+          line-height: 28px;
+          margin-left: 30px;
+          margin-top: 20px;
+          margin-bottom: 42px;
+        }
+        @include mx.breakpoint(desktop) {
+          width: 60%;
+        }
+      }
+      & a.alink {
+        @include mx.alink();
+        padding-bottom: 12px;
+        margin-left: 30px;
+      }
+      @include mx.breakpoint(tablet) {
+        position: relative;
+        z-index: 5;
+        background-color: transparent;
+        width: 71%;
+        margin: 0;
+        margin-top: -400px;
+        text-align: left;
+      }
+    }
+    @include mx.breakpoint(tablet) {
+      padding-bottom: 70px;
+    }
+    @include mx.breakpoint(tablethorizontal) {
+      padding-bottom: 135px;
+    }
+  }
+  &-habilidades {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 30px;
+    background-color: transparent;
+    &-cajas {
+      text-align: center;
+      padding: 30px;
+      border-bottom: 2px solid va.$white;
+      background-color: transparent;
+      position: relative;
+      z-index: 2;
+      & div {
+        padding-bottom: 25px;
+        background-color: transparent;
+      }
+      &-titulo {
+        font-size: 32px;
+        font-weight: 700;
+        padding-bottom: 4px;
+        background-color: transparent;
+        @include mx.breakpoint(tablet) {
+          font-size: 48px;
+          font-weight: 700;
+          padding-bottom: 8px;
+        }
+      }
+      &-experiencia {
+        font-size: 16px;
+        font-weight: 500;
+        background-color: transparent;
+        @include mx.breakpoint(tablet) {
+          font-size: 18px;
+          font-weight: 500;
+        }
+      }
+      @include mx.breakpoint(tablet) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+        border-bottom: none;
+      }
+      @include mx.breakpoint(desktop) {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        text-align: left;
+        border-bottom: none;
+        column-gap: 70px;
+        row-gap: 20px;
+      }
+    }
+    &-espiral {
+      background-color: transparent;
+      position: relative;
+
+      margin-right: -220px;
+      margin-top: -70px;
+      rotate: 180deg;
+      @include mx.breakpoint(tablet) {
+        margin-top: -120px;
+      }
+      @include mx.breakpoint(desktop) {
+        margin-right: -320px;
+      }
+    }
+  }
+  &-proyectos {
+    margin-bottom: 70px;
+    margin-left: 35px;
+    margin-right: 35px;
+    &-cabecera {
+      display: flex;
+      justify-content: space-between;
+
+      & h2 {
+        font-size: 48px;
+        line-height: 38px;
+        @include mx.breakpoint(desktop) {
+          font-size: 82px;
+        }
+      }
+      & a {
+        @include mx.alink();
+      }
+      @include mx.breakpoint(desktop) {
+        margin-bottom: 40px;
+      }
+    }
+    &-presentacion {
+      &-art {
+        position: relative;
+        margin-top: 40px;
+        text-align: center;
+        &:hover img {
+          @include mx.breakpoint(desktop) {
+            opacity: 20%;
+          }
+        }
+        & img {
+          max-width: 100%;
+          margin-bottom: 20px;
+          transition: opacity 2s ease;
+          @include mx.breakpoint(desktop) {
+            &:hover {
+              position: relative;
+              z-index: 0;
+              opacity: 20%;
+            }
+          }
+          @include mx.breakpoint(desktopxl) {
+            width: 110%;
+          }
+        }
+        & h3 {
+          text-align: left;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          margin-bottom: 10px;
+        }
+        &-leng {
+          display: flex;
+          font-size: 18;
+          font-weight: 500;
+          gap: 30px;
+          margin-bottom: 20px;
+        }
+        &-enlaces {
+          display: flex;
+          gap: 30px;
+          & a.alink {
+            padding-bottom: 10px;
+            @include mx.alink();
+          }
+          .main__content-proyectos-presentacion-art:hover & {
+            @include mx.breakpoint(desktop) {
+              opacity: 100%;
+            }
+          }
+          @include mx.breakpoint(desktop) {
+            background-color: transparent;
+            position: relative;
+            opacity: 0%;
+            margin-top: -360px;
+            margin-bottom: 240px;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            height: 150px;
+            & a {
+              &.alink {
+                border-bottom: none;
+                text-decoration: underline;
+                text-decoration-color: va.$green;
+                text-underline-offset: 15px;
+              }
+            }
+          }
+        }
+      }
+      @include mx.breakpoint(tablet) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+    @include mx.breakpoint(desktopxl) {
+    }
+  }
+  & .container-form {
+    background: va.$grey;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+    padding-top: 40px;
+
+    & .main__content-formulario {
+      @include mx.breakpoint(desktop) {
+        width: 100%;
+        display: flex;
+        gap: 15%;
+      }
+      @include mx.breakpoint(desktopxl) {
+        gap: 20%;
+      }
+    }
+    @include mx.breakpoint(tablethorizontal) {
+      width: 120%;
+      margin-left: -9%;
+    }
+    @include mx.breakpoint(desktop) {
+      padding-left: 160px;
+    }
+  }
+  &-formulario {
+    width: 90%;
+    padding-top: 40px;
+    padding-bottom: 90px;
+    border-bottom: 1px solid va.$white;
+    @include mx.breakpoint(tablet) {
+      border-bottom: none;
+    }
+
+    &-tit {
+      text-align: center;
+      margin-bottom: 40px;
+      &-titulo {
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        @include mx.breakpoint(tablet) {
+          font-size: 72px;
+        }
+        @include mx.breakpoint(tablethorizontal) {
+          font-size: 88px;
+          text-align: center;
+        }
+        @include mx.breakpoint(desktop) {
+          font-size: 88px;
+          text-align: left;
+          margin-left: -11%;
+        }
+        @include mx.breakpoint(desktopxl) {
+          margin-left: -4%;
+        }
+      }
+      &-desc {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 25px;
+        @include mx.breakpoint(tablet) {
+          font-size: 18px;
+        }
+
+        @include mx.breakpoint(tablethorizontal) {
+          text-align: center;
+          width: 90%;
+        }
+        @include mx.breakpoint(desktop) {
+          text-align: left;
+          width: 400px;
+          margin-left: -11%;
+        }
+        @include mx.breakpoint(desktopxl) {
+          margin-left: -4%;
+          width: 450px;
+        }
+      }
+    }
+    &-dat {
+      &-dato {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 20px;
+        border-bottom: 1px solid va.$white;
+        margin-bottom: 30px;
+        &:focus-within {
+          border-bottom: 1px solid va.$green;
+        }
+      }
+
+      & label {
+        color: va.$grey-light;
+      }
+      & input {
+        background-color: transparent;
+        border: none;
+        outline: none;
+        width: 100%;
+      }
+      & textarea {
+        background-color: transparent;
+        border: none;
+        resize: none;
+        @include mx.breakpoint(tablet) {
+        }
+        width: 100%;
+      }
+      &-decobot {
+        display: flex;
+        justify-content: space-between;
+        & img {
+          margin-left: -77%;
+          background-color: transparent;
+          margin-top: -90px;
+          z-index: 1;
+          @include mx.breakpoint(tablet) {
+            margin-left: -70%;
+            margin-top: -40px;
+          }
+          @include mx.breakpoint(tablethorizontal) {
+            margin-left: -40%;
+            margin-top: -40px;
+          }
+          @include mx.breakpoint(desktop) {
+            margin-left: -195%;
+            margin-top: -40px;
+          }
+          @include mx.breakpoint(desktopxl) {
+            margin-left: -180%;
+            margin-top: -40px;
+          }
+        }
+        & button {
+          background-color: transparent;
+          border: none;
+          padding-bottom: 15px;
+          white-space: nowrap;
+          @include mx.alink();
+          @include mx.breakpoint(tablet) {
+            margin: 0;
+            padding: 0;
+            height: 50px;
+          }
+        }
+      }
+      @include mx.breakpoint(tablethorizontal) {
+        width: 100%;
+      }
+      @include mx.breakpoint(desktop) {
+        width: 60%;
+        padding-right: 22%;
+      }
+    }
+    @include mx.breakpoint(tablet) {
+      width: 60%;
+      margin: 0 auto;
+    }
+  }
+  @include mx.breakpoint(tablet) {
+    margin: auto;
+  }
+}

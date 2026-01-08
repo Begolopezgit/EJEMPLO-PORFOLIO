@@ -1,0 +1,14 @@
+@use "../abstracts/mixins" as mx;
+
+body {
+  .main__content {
+    @include mx.breakpoint(tablethorizontal) {
+      padding-left: 25px;
+      padding-right: 25px;
+    }
+    @include mx.breakpoint(desktop) {
+      padding-left: 100px;
+      padding-right: 100px;
+    }
+  }
+}

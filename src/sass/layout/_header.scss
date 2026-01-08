@@ -1,0 +1,35 @@
+@use "../abstracts/mixins" as mx;
+@use "../abstracts/variables" as va;
+.header__encabezado {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: 10px;
+  padding-top: 30px;
+
+  &-rrss {
+    & img {
+      padding: 15px;
+      &:hover {
+        filter: invert(9%) sepia(59%) saturate(454%) hue-rotate(89deg)
+          brightness(93%) contrast(89%);
+      }
+    }
+  }
+  @include mx.breakpoint(tablet) {
+    width: 90%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    z-index: 0;
+    overflow-y: hidden;
+  }
+  @include mx.breakpoint(desktop) {
+    width: 74%;
+  }
+  @include mx.breakpoint(desktopxl) {
+    width: 80%;
+  }
+}

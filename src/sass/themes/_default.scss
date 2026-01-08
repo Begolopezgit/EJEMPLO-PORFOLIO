@@ -1,0 +1,17 @@
+@use "../abstracts/variables" as va;
+@use "../abstracts/mixins" as mx;
+
+html * {
+  padding: 0;
+  margin: 0;
+  font-family: va.$font-proyect;
+
+  color: va.$white;
+}
+
+body {
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  background-color: va.$black;
+}
